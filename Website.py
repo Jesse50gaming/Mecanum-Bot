@@ -35,8 +35,8 @@ def _clamp(value):
 
 
 class Website:
-    def __init__(self, port=8000, command_timeout=0.5, max_speed=1.0,
-                 token=None, log_dir="logs", log_period=0.1):
+    
+    def __init__(self, port=8000, command_timeout=0.5, max_speed=1.0,token=None, log_dir="logs", log_period=0.1):
         """
         port             - port the page is served on
         command_timeout  - seconds without a command before the robot is told to stop
@@ -77,8 +77,7 @@ class Website:
 
     def start(self):
         """Start the web server in a background thread."""
-        config = uvicorn.Config(self._app, host="0.0.0.0", port=self.port,
-                                log_level="warning")
+        config = uvicorn.Config(self._app, host="0.0.0.0", port=self.port,log_level="warning")
         self._server = uvicorn.Server(config)
         self._thread = threading.Thread(target=self._server.run, daemon=True)
         self._thread.start()
