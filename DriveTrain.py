@@ -15,13 +15,13 @@ class DriveTrain:
     REAR_RIGHT_PINS = [18,25,11,27,22]
 
     #PID
-    pid = PID(0,0,0, setpoint=0, sample_time=None, output_limits=(-1, 1))
+    __pid = PID(0,0,0, setpoint=0, sample_time=None, output_limits=(-1, 1))
 
     def __init__(self):
-        self.frontLeftModule = Mecanum_Module(self.FRONT_LEFT_PINS[0],self.FRONT_LEFT_PINS[1],self.FRONT_LEFT_PINS[2],self.FRONT_LEFT_PINS[3],self.FRONT_LEFT_PINS[4],self.MAX_MOTOR_RPM,self.pid)
-        self.frontRightModule = Mecanum_Module(self.FRONT_RIGHT_PINS[0],self.FRONT_RIGHT_PINS[1],self.FRONT_RIGHT_PINS[2],self.FRONT_RIGHT_PINS[3],self.FRONT_RIGHT_PINS[4],self.MAX_MOTOR_RPM,self.pid)
-        self.rearLeftModule = Mecanum_Module(self.REAR_LEFT_PINS[0],self.REAR_LEFT_PINS[1],self.REAR_LEFT_PINS[2],self.REAR_LEFT_PINS[3],self.REAR_LEFT_PINS[4],self.pid)
-        self.rearRightModule = Mecanum_Module(self.REAR_RIGHT_PINS[0],self.REAR_RIGHT_PINS[1],self.REAR_RIGHT_PINS[2],self.REAR_RIGHT_PINS[3],self.REAR_RIGHT_PINS[4],self.MAX_MOTOR_RPM,self.pid)
+        self.__frontLeftModule = Mecanum_Module(self.FRONT_LEFT_PINS[0],self.FRONT_LEFT_PINS[1],self.FRONT_LEFT_PINS[2],self.FRONT_LEFT_PINS[3],self.FRONT_LEFT_PINS[4],self.MAX_MOTOR_RPM,self.__pid)
+        self.__frontRightModule = Mecanum_Module(self.FRONT_RIGHT_PINS[0],self.FRONT_RIGHT_PINS[1],self.FRONT_RIGHT_PINS[2],self.FRONT_RIGHT_PINS[3],self.FRONT_RIGHT_PINS[4],self.MAX_MOTOR_RPM,self.__pid)
+        self.__rearLeftModule = Mecanum_Module(self.REAR_LEFT_PINS[0],self.REAR_LEFT_PINS[1],self.REAR_LEFT_PINS[2],self.REAR_LEFT_PINS[3],self.REAR_LEFT_PINS[4],self.__pid)
+        self.__rearRightModule = Mecanum_Module(self.REAR_RIGHT_PINS[0],self.REAR_RIGHT_PINS[1],self.REAR_RIGHT_PINS[2],self.REAR_RIGHT_PINS[3],self.REAR_RIGHT_PINS[4],self.MAX_MOTOR_RPM,self.__pid)
 
     #Normalized Values
     def drive(self,forward,strafe,rotation):
@@ -42,16 +42,30 @@ class DriveTrain:
             RL_Speed /= maxSpeed
             RR_Speed /= maxSpeed
 
-        self.frontLeftModule.set_target_rpm(FL_Speed)
-        self.frontRightModule.set_target_rpm(FR_Speed)
-        self.rearLeftModule.set_target_rpm(RL_Speed)
-        self.rearRightModule.set_target_rpm(RR_Speed)
+        self.__frontLeftModule.set_target_rpm(FL_Speed)
+        self.__frontRightModule.set_target_rpm(FR_Speed)
+        self.__rearLeftModule.set_target_rpm(RL_Speed)
+        self.__rearRightModule.set_target_rpm(RR_Speed)
 
     #call 50 times per second
     def update(self):
-        self.frontLeftModule.update()
-        self.frontRightModule.update()
-        self.rearLeftModule.update()
-        self.rearRightModule.update()
+        self.__frontLeftModule.update()
+        self.__frontRightModule.update()
+        self.__rearLeftModule.update()
+        self.__rearRightModule.update()
+
+    @property
+    def FL(self):
+        return self.__frontLeftModule
+    @property
+    def FR(self):
+        return self.__frontRightModule
+    @property
+    def RL(self):
+        return self.__rearLeftModule
+    @property
+    def RR(self):
+        return self.__rearRightModule
+    
 
     

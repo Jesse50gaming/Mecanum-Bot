@@ -21,6 +21,10 @@ def main():
     website.set_telemetry({
         "cmd": {"forward": forward, "strafe": strafe, "rotation": rotation},
         "estop": int(website.estopped),
+        "FL-RPM": driveTrain.FL.encoder.rpm,
+        "FR-RPM": driveTrain.FR.encoder.rpm,
+        "RL-RPM": driveTrain.RL.encoder.rpm,
+        "RR-RPM": driveTrain.RR.encoder.rpm,
         # Add your own values from DriveTrain, for example:
         # "rpm": {"fl": driveTrain.fl.encoder.rpm, "fr": driveTrain.fr.encoder.rpm,
         #         "rl": driveTrain.rl.encoder.rpm, "rr": driveTrain.rr.encoder.rpm},
