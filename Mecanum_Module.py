@@ -39,6 +39,10 @@ class Mecanum_Module:
         self._safety_check(power)
 
     def _drive(self, power):
+        """
+        - +Foward
+        - -Backwards
+        """
         if power > 0:
             self.__motor.forward(power)
         elif power < 0:
